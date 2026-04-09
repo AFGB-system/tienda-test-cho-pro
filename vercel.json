@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "frontend",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "RENDER_URL/api/:path*" },
+    { "source": "/success",    "destination": "RENDER_URL/success" },
+    { "source": "/failure",    "destination": "RENDER_URL/failure" },
+    { "source": "/pending",    "destination": "RENDER_URL/pending" }
+  ]
+}

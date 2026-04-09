@@ -65,7 +65,9 @@ const PRODUCTS = [
   },
 ];
 
-app.use(cors());
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+
+app.use(cors({ origin: FRONTEND_URL }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../frontend')));
 
@@ -100,9 +102,9 @@ app.post('/api/create_preference', async (req, res) => {
       body: {
         items: preferenceItems,
         back_urls: {
-          success: 'https://webhook.site/18fb3c5b-09d9-4289-a292-fa04c58ccf22',
-          failure: 'https://webhook.site/18fb3c5b-09d9-4289-a292-fa04c58ccf22',
-          pending: 'https://webhook.site/18fb3c5b-09d9-4289-a292-fa04c58ccf22',
+          success: `${FRONTEND_URL}/success`,
+          failure: `${FRONTEND_URL}/failure`,
+          pending: `${FRONTEND_URL}/pending`,
         },
         auto_return: 'approved',
       },
