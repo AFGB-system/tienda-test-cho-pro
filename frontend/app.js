@@ -213,11 +213,8 @@ btnCheckout.addEventListener('click', async () => {
       throw new Error(error || 'Error al crear la preferencia.');
     }
 
-    const { sandbox_init_point, init_point } = await res.json();
-
-    // Use sandbox in test mode, init_point in production
-    const redirectUrl = sandbox_init_point || init_point;
-    window.location.href = redirectUrl;
+    const { init_point } = await res.json();
+    window.location.href = init_point;
   } catch (err) {
     console.error('Error al hacer checkout:', err);
     showToast(`Error: ${err.message}`);
