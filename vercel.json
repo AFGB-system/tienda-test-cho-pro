@@ -1,9 +1,9 @@
 {
   "outputDirectory": "frontend",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "RENDER_URL/api/:path*" },
-    { "source": "/success",    "destination": "RENDER_URL/success" },
-    { "source": "/failure",    "destination": "RENDER_URL/failure" },
-    { "source": "/pending",    "destination": "RENDER_URL/pending" }
+    { "source": "/api/:path*", "destination": "https://tienda-cho-pro-backend.onrender.com/api/:path*" },
+    { "source": "/success",    "destination": "https://tienda-cho-pro-backend.onrender.com/success" },
+    { "source": "/failure",    "destination": "https://tienda-cho-pro-backend.onrender.com/failure" },
+    { "source": "/pending",    "destination": "https://tienda-cho-pro-backend.onrender.com/pending" }
   ]
 }
