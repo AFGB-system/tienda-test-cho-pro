@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Store — Especialidad en taza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">☕</span>
+        <span class="logo-text">Café Store</span>
+      </div>
+      <button class="cart-toggle" id="cartToggle" aria-label="Abrir carrito">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.4 6H17M7 13L5.4 5M10 21a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Especialidad en taza</p>
+      <h1 class="hero-title">El mejor café,<br>en cada sorbo.</h1>
+      <p class="hero-desc">Selección de cafés de origen único preparados con técnica barista. Pedí desde donde estés.</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="main-content">
+    <h2 class="section-title">Nuestra carta</h2>
+    <div class="products-grid" id="productsGrid">
+      <!-- Cards injected by app.js -->
+      <div class="loading-state">Cargando productos...</div>
+    </div>
+  </main>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Tu pedido</h2>
+      <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items injected by app.js -->
+    </div>
+
+    <div class="cart-empty" id="cartEmpty">
+      <p>Tu carrito está vacío.</p>
+      <p>¡Agregá algo delicioso!</p>
+    </div>
+
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button class="btn-checkout" id="btnCheckout">
+        <span id="checkoutText">Ir a pagar</span>
+        <span id="checkoutSpinner" class="spinner" style="display:none"></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>© 2024 Café Store &mdash; Desarrollado con ❤️ y mucho café</p>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
